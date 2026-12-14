@@ -1,0 +1,53 @@
+{
+ "_note": "Example retired-terms config for staleness_check.py (rule staleness-superseded-term). Replace with your own superseded figures/phrases. Each term: {term, pattern} plus optional exempt_markers (context markers near a hit that exempt it). Patterns are Python regexes; guard against near-miss numbers with lookarounds.",
+ "context_markers": [
+  "已取代",
+  "取代",
+  "退休",
+  "已退休",
+  "旧口径",
+  "原口径",
+  "pre-fix",
+  "修复前",
+  "历史",
+  "更正",
+  "corrected",
+  "retired",
+  "superseded"
+ ],
+ "context_window": 3,
+ "terms": [
+  {
+   "pattern": "(?<![0-9A-Za-z.])7\\.77(?![0-9A-Za-z])",
+   "term": "7.77"
+  },
+  {
+   "pattern": "(?<![0-9A-Za-z.])6\\.66(?![0-9A-Za-z])",
+   "term": "6.66"
+  },
+  {
+   "exempt_markers": [
+    "工单",
+    "123456"
+   ],
+   "pattern": "(?i)vendor[^。\\n]{0,30}注册进行中|注册进行中[^。\\n]{0,30}vendor",
+   "term": "Vendor 注册进行中"
+  },
+  {
+   "pattern": "(?i)bonus-x[^。\\n]{0,30}\\+10|bonus[^。\\n]{0,30}\\+10",
+   "term": "bonus-x +10"
+  },
+  {
+   "exempt_markers": [
+    "已放弃",
+    "放弃"
+   ],
+   "pattern": "域名[^。\\n]{0,20}注册进行中|注册进行中[^。\\n]{0,20}域名",
+   "term": "域名注册进行中"
+  },
+  {
+   "pattern": "免费额度优先",
+   "term": "免费额度优先"
+  }
+ ]
+}

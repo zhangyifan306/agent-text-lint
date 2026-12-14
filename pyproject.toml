@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-text-lint"
+version = "0.1.0"
+description = "Machine-checkable text discipline for multi-agent workflows: deliverables, briefs, ledgers, skills, memory freshness, secret shapes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+agent-deliverable-lint = "deliverable_lint:main"
+agent-brief-lint = "brief_lint:main"
+agent-secret-scan = "secret_scan:main"
+agent-skill-lint = "skill_lint:main"
+agent-ledger-check = "ledger_check:main"
+agent-staleness-check = "staleness_check:main"
+
+[tool.setuptools]
+py-modules = ["brief_lint", "deliverable_lint", "dispatch_lint", "floor_guard", "ledger_check", "memory_write_gate", "secret_scan", "skill_lint", "staleness_check"]
